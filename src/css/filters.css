@@ -1,0 +1,166 @@
+.filters {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(180px, 1.6fr) repeat(
+      3,
+      minmax(140px, 1fr)
+    ) auto auto;
+  align-items: end;
+  gap: 12px;
+  margin: 36px 0 24px;
+  padding: 24px;
+  background: #102019f5;
+  border: 1px solid #425b35;
+  border-top-color: #87ac56;
+  border-radius: var(--radius);
+  box-shadow:
+    0 16px 40px #00000030,
+    inset 0 1px 0 #d3ff9b0a;
+}
+
+.filters > label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  color: #c2d2b6;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.filters input,
+.filters select {
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  padding: 0 15px;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  transition:
+    border-color var(--motion),
+    background-color var(--motion);
+}
+
+.filters input::placeholder {
+  color: #91a494;
+  opacity: 1;
+}
+
+.filters input:hover,
+.filters select:hover {
+  border-color: #7b9964;
+}
+
+.filters input:focus-visible,
+.filters select:focus-visible {
+  outline: 2px solid var(--portal);
+  outline-offset: 3px;
+  border-color: var(--portal);
+  background: #0d1c14;
+}
+
+.filters > button,
+.details-retry,
+main [role="alert"] + button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 17px;
+  color: var(--text);
+  background: #1b2d21;
+  border: 1px solid #536a43;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.3;
+  cursor: pointer;
+  transition:
+    background-color var(--motion),
+    border-color var(--motion);
+}
+
+.filters > button {
+  white-space: nowrap;
+}
+
+.filters > button:not(:disabled):hover {
+  border-color: var(--portal);
+  background: #263d29;
+}
+
+.filters > .button-primary,
+.details-retry,
+main [role="alert"] + button {
+  color: var(--ink);
+  background: var(--portal);
+  border-color: var(--portal);
+}
+
+.filters > .button-primary:not(:disabled):hover,
+.details-retry:not(:disabled):hover,
+main [role="alert"] + button:not(:disabled):hover {
+  color: #0b1707;
+  background: var(--portal-bright);
+  border-color: var(--portal-bright);
+}
+
+.filters > button:disabled,
+.details-retry:disabled,
+main [role="alert"] + button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1100px) {
+  .filters {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: 22px;
+    gap: 16px;
+  }
+
+  .filters > label {
+    grid-column: 1 / -1;
+  }
+
+  .filters > .dropdown {
+    grid-column: span 2;
+  }
+
+  .filters > button {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 700px) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .filters > .dropdown,
+  .filters > button {
+    grid-column: auto;
+  }
+
+  .filters > .dropdown:last-of-type {
+    grid-column: 1 / -1;
+  }
+
+  .filters > button {
+    padding-inline: 10px;
+    white-space: normal;
+  }
+}

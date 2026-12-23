@@ -1,0 +1,230 @@
+:root {
+  color-scheme: dark;
+  --space: #080f10;
+  --surface: #101e1a;
+  --surface-raised: #172921;
+  --field: #0a1511;
+  --text: #f1f7e9;
+  --muted: #afc0b1;
+  --line: #304a3a;
+  --portal: #c2f970;
+  --portal-bright: #d7ff9c;
+  --ink: #14200c;
+  --danger: #ffb8a2;
+  --radius: 20px;
+  --motion: 180ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 0;
+  min-height: 100%;
+  background: var(--space);
+  scrollbar-color: #546d46 var(--space);
+}
+
+body {
+  isolation: isolate;
+  margin: 0;
+  min-width: 0;
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  background:
+    radial-gradient(ellipse at 88% 0%, #26432480, transparent 38rem),
+    radial-gradient(ellipse at 0% 45%, #12393255, transparent 42rem),
+    var(--space);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, #d4edb84a 1px, transparent 1.5px),
+    radial-gradient(circle, #bad3c72e 1px, transparent 1.5px);
+  background-size:
+    187px 163px,
+    293px 239px;
+  background-position:
+    12px 45px,
+    98px 110px;
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+  width: min(1280px, calc(100% - 64px));
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 68px 0 72px;
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 36px;
+  right: 32px;
+  width: clamp(200px, 26vw, 350px);
+  aspect-ratio: 1;
+  border: 3px solid #c5fb8266;
+  border-radius: 46% 54% 49% 51% / 55% 43% 57% 45%;
+  background:
+    radial-gradient(ellipse at 38% 40%, #d7ff90b3 0 3%, transparent 4%),
+    repeating-radial-gradient(
+      ellipse at 48% 52%,
+      #b6ef6f 0 4px,
+      #3a823f 5px 12px,
+      #163f2b 13px 18px,
+      #79ba50 19px 23px
+    );
+  box-shadow:
+    0 0 65px #92df4b24,
+    inset 0 0 50px 24px #0e3521;
+  mask-image: radial-gradient(
+    ellipse,
+    transparent 17%,
+    #000 46% 76%,
+    transparent 96%
+  );
+  opacity: 0.56;
+  transform: rotate(-17deg);
+  pointer-events: none;
+}
+
+main:not(.details-page) > h1 {
+  max-width: 850px;
+  margin: 0;
+  font-family: "Arial Black", "Segoe UI", sans-serif;
+  font-size: clamp(3.1rem, 7vw, 6.4rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--portal);
+  background: linear-gradient(165deg, #f6ffe9 12%, #c2f970 61%, #76c94c 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+main:not(.details-page) > h1 + p {
+  max-width: 490px;
+  margin: 24px 0 38px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled),
+a {
+  touch-action: manipulation;
+}
+
+:where(a, button, input, select):focus-visible {
+  outline: 3px solid var(--portal-bright);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--ink);
+  background: var(--portal);
+}
+
+main [role="alert"] {
+  padding: 18px 20px;
+  color: var(--danger);
+  background: #2c1b16;
+  border: 1px solid #77503c;
+  border-left: 4px solid #f39773;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+main > p:not(:first-of-type) {
+  padding: 22px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+}
+
+main:not(.details-page) > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--portal);
+  font-weight: 700;
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 700px) {
+  main {
+    width: calc(100% - 32px);
+    padding-top: 36px;
+    padding-bottom: 40px;
+  }
+
+  main::before {
+    top: 16px;
+    right: 16px;
+    width: 190px;
+    opacity: 0.25;
+  }
+
+  main:not(.details-page) > h1 {
+    font-size: clamp(2.7rem, 10vw, 4.3rem);
+    max-width: 600px;
+  }
+
+  main:not(.details-page) > h1 + p {
+    margin: 18px 0 28px;
+    font-size: 15px;
+  }
+}
+
+@media (forced-colors: active) {
+  main::before,
+  body::before {
+    display: none;
+  }
+
+  main:not(.details-page) > h1 {
+    color: CanvasText;
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

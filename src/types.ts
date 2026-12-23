@@ -25,3 +25,16 @@ export interface Episode {
   name: string;
   episode: string;
 }
+
+export interface DropdownOption {
+  value: string;
+  label: string;
+}
+
+export type CharacterSort = "id-asc" | "id-desc" | "name-asc" | "name-desc";
+
+export interface CharactersCache {
+  key: string;
+  characters: Character[];
+  retryCount: number;
+}

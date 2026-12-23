@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { Character, Episode } from "../types";
 import { Link, useParams, useSearchParams } from "react-router-dom";
+import NotFoundPage from "./NotFoundPage";
 
 function CharacterDetailsPage() {
   const { id } = useParams();
@@ -74,6 +75,9 @@ function CharacterDetailsPage() {
     loadCharacter();
     return () => controller.abort();
   }, [id, retryCount]);
+  if (isNotFound) {
+    return <NotFoundPage />;
+  }
   return (
     <main className="details-page">
       <h1>Character details</h1>
@@ -94,7 +98,6 @@ function CharacterDetailsPage() {
           </button>
         </div>
       )}
-      {isNotFound && <p>Character not found.</p>}
       {character && (
         <article className="details-card">
           <h2>{character.name}</h2>
