@@ -13,22 +13,12 @@ export interface Character {
   };
   episode: string[];
 }
+
 export interface CharactersResponse {
   info: {
     pages: number;
   };
   results: Character[];
-}
-
-export interface Episode {
-  id: number;
-  name: string;
-  episode: string;
-}
-
-export interface DropdownOption {
-  value: string;
-  label: string;
 }
 
 export type CharacterSort = "id-asc" | "id-desc" | "name-asc" | "name-desc";
