@@ -1,4 +1,4 @@
-import { CharactersResponse } from "../types";
+import type { CharactersResponse } from "../types";
 
 async function loadCharacterPage(params: URLSearchParams, signal: AbortSignal) {
   const response = await fetch(
